@@ -40,7 +40,7 @@ public class PlayerControl : MonoBehaviour
     {
         for (int i = 0; i < maxRockets; i++)
         {
-            Instantiate(rocket, playerTransform);
+            Instantiate(rocket, this.transform.position, Quaternion.identity);
         }
     }
 
