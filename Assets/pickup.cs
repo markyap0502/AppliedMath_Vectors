@@ -4,8 +4,6 @@ public class pickup : MonoBehaviour
 {
     [SerializeField]
     public GameObject player;
-    public int max;
-    public 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -20,7 +18,7 @@ public class pickup : MonoBehaviour
 
         if (distance <= 0.5)
         {
-            max += 1;
+            player.GetComponent<PlayerControl>().maxRockets += 1;
             Destroy(this.gameObject);
         }
     }

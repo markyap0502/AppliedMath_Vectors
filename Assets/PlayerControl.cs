@@ -4,11 +4,12 @@ using System.Collections;
 public class PlayerControl : MonoBehaviour
 {
     public Transform playerTransform;
-
+    public Rocket proj;
 
     public GameObject rocket;
     public float moveSpeed;
     public int maxRockets;
+    public float spawnRadius;
 
     void Start()
     {
@@ -18,6 +19,7 @@ public class PlayerControl : MonoBehaviour
 
     void Update()
     {
+        //basic player movement (restricted to one cardinal direction at a time
         if (Input.GetKey(KeyCode.W))
         {
             playerTransform.Translate(Vector2.up * moveSpeed * Time.deltaTime);
@@ -40,10 +42,18 @@ public class PlayerControl : MonoBehaviour
     {
         for (int i = 0; i < maxRockets; i++)
         {
-            Instantiate(rocket, this.transform.position, Quaternion.identity);
+            float angle = i * Mathf.PI * 2f / maxRockets;
+            float xPos = Mathf.Cos(angle) * spawnRadius;
+            float yPos = Mathf.Sin(angle) * spawnRadius;
+
+            Vector3 spawnPosition = this.transform.position + new Vector3(xPos, yPos, 0);
+
+            Instantiate(rocket, spawnPosition, Quaternion.identity);
+            rocket.GetComponent<Rocket>().SetDirection(spawnPosition - this.transform.position);
         }
     }
 
+    //launches rockets every 3 seconds via recursion
     IEnumerator LaunchInterval()
     {
         yield return new WaitForSeconds(3f);

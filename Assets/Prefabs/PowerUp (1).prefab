@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1600304205060048681}
   - component: {fileID: 4698593383613924349}
+  - component: {fileID: 8162849010414054789}
   m_Layer: 0
   m_Name: PowerUp (1)
   m_TagString: Untagged
@@ -87,3 +88,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &8162849010414054789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8576445808840087076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3941aac2eaeba1748a63a9fe619a149c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  max: 0
