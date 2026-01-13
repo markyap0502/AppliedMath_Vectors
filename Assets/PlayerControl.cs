@@ -1,17 +1,19 @@
 using UnityEngine;
+using System.Collections;
 
 public class PlayerControl : MonoBehaviour
 {
-    public GameObject playerObject;
     public Transform playerTransform;
 
-    [SerializeField]
+
+    public GameObject rocket;
     public float moveSpeed;
+    public int maxRockets;
 
     void Start()
     {
-        playerObject = gameObject;
-        playerTransform = gameObject.transform;
+        playerTransform = this.transform;
+        StartCoroutine(LaunchInterval());
     }
 
     void Update()
@@ -32,6 +34,20 @@ public class PlayerControl : MonoBehaviour
         {
             playerTransform.Translate(Vector2.left * moveSpeed * Time.deltaTime);
         }
+    }
 
+    void LaunchRockets()
+    {
+        for (int i = 0; i < maxRockets; i++)
+        {
+            Instantiate(rocket, playerTransform);
+        }
+    }
+
+    IEnumerator LaunchInterval()
+    {
+        yield return new WaitForSeconds(3f);
+        LaunchRockets();
+        StartCoroutine(LaunchInterval());
     }
 }
